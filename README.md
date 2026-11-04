@@ -12,10 +12,10 @@ Hosted at [docs.brewwery.com](https://docs.brewwery.com).
 
 ## Stack
 
-- [Next.js 16.4.3](https://nextjs.org)
+- [Next.js 16.4.5](https://nextjs.org)
 - [Nextra 4.6.1](https://nextra.site) (docs theme)
 - React 19.3.1 and TypeScript 6 (compatible with Nextra’s Twoslash dependency)
-- Pagefind 1.5.2 for full-text search
+- Pagefind 1.6.0 for full-text search
 - Swift app screenshots in `public/screenshots`
 
 ## Development
@@ -42,7 +42,7 @@ npm run typecheck
 npm audit
 ```
 
-The Zod, KaTeX, and XML parser overrides pin patched transitive dependencies used by Nextra. Keep them until upstream dependency ranges include the fixes, and verify both the build and search when changing them. The docs package version is independent of the native app version.
+The Zod, KaTeX, and XML parser overrides pin patched transitive dependencies used by Nextra. A scoped override updates minimatch inside `@ts-morph/common` to 11.0.4 to address [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249). Keep them until upstream dependency ranges include the fixes, and verify both the build and search when changing them. The docs package version is independent of the native app version.
 
 `npm ci` applies `patches/nextra-theme-docs+4.6.1.patch` automatically. It makes the theme’s layout children schema optional, matching [upstream fix #5037](https://github.com/shuding/nextra/pull/5037): the layout removes `children` before validating its configuration, which otherwise fails with patched Zod versions. Remove the patch after an upstream release includes the fix.
 
