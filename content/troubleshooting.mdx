@@ -45,6 +45,12 @@ Large packages can take a long time to download or build. The progress panel sho
 
 To stop it, click **Cancel**. Brewwery stops Homebrew and every process it started. Operations also stop by themselves after their safety timeout (45 minutes for install and upgrade).
 
+## Brewwery closed during an operation
+
+For changes started in **1.2.0**, reopen Brewwery and wait if the original Homebrew process is still running. Once it stops, refresh the affected data or run a new cleanup preview. History marks an unknown outcome as **Interrupted**. Brewwery does not replay commands or undo partial changes; inspect the result before deciding whether to retry.
+
+Version 1.1.1 did not write interruption records. Finish any operation in that version before installing the update.
+
 ## An operation failed
 
 The progress panel stays open with the error, and bounded output is saved in **History**. Large logs show a marker when trimmed. Lists refresh after failure or cancellation because Homebrew may already have applied part of a change. The last lines usually explain the problem. Common causes:

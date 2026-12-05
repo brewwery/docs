@@ -2,6 +2,16 @@
 
 All notable changes to Brewwery.
 
+## v1.2.0 - Selected Upgrades & Interrupted Operations
+
+December 5, 2026. Build 120, for macOS 14 or later. [Release and notarized DMG](https://github.com/brewwery/brewwery/releases/tag/v1.2.0).
+
+- Select outdated formulae and casks on **Updates**, then confirm the named commands with **Upgrade selected**. Pinned formulae are excluded. Homebrew can still upgrade dependencies and installed dependents.
+- A failure or cancellation stops the remaining batch and refreshes the package list. Nothing is retried automatically.
+- If Brewwery quits during a change started in 1.2.0, it checks for the running process on reopen. When it stops, refresh the data or preview cleanup again; an unknown result is marked **Interrupted** in History. There is no rollback.
+- Every cleanup run needs a fresh preview and confirmation.
+- Updating from 1.1.1 preserves Settings, Favorites and History. Finish any ongoing Homebrew command in 1.1.1 before updating.
+
 ## v1.1.1 - Reliability & Background Saving
 
 ### Fixed

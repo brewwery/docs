@@ -82,7 +82,7 @@ Manage the extra repositories Homebrew installs from:
 Keep everything current:
 
 - Every outdated formula and cask with installed and latest versions
-- Upgrade a single package or **Upgrade all**
+- Upgrade one package, choose several with **Upgrade selected**, or choose **Upgrade all**. Selected upgrades show the named commands before running; pinned formulae are excluded. A failure or cancellation stops the remaining batch. Homebrew may still update dependencies and installed dependents.
 - **Check for updates** runs `brew update` to refresh Homebrew's package information, after confirmation
 - The same count appears next to Updates in the sidebar, in the status bar, in the menu bar, and on the Dock icon — all four read one list
 - The page header says when that count was last read; background checks only run `brew outdated` and never change anything
@@ -112,7 +112,7 @@ Control background services installed with Homebrew, such as databases and cache
 
 ### Cleanup
 
-Reclaim disk space safely. Brewwery always runs a dry run (`brew cleanup -n`) first and shows what would be removed and how much space it frees. The real cleanup is only available after a preview, and asks for confirmation.
+Brewwery runs a dry run (`brew cleanup -n`) to show what would be removed. Each cleanup needs its own fresh preview and confirmation. Files already removed cannot be restored by Brewwery.
 
 ### Doctor
 
