@@ -9,7 +9,7 @@ export default {
   architecture: "Architecture",
   development: "Development",
   roadmap: "Roadmap",
-  changelog: "Changelog",
+  changelog: { title: "Changelog", type: "page" },
   faq: "FAQ",
   contributing: "Contributing",
 };

@@ -1,6 +1,6 @@
 {
   "name": "brewwery-docs",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,15 +12,15 @@
     "postinstall": "patch-package --error-on-fail"
   },
   "dependencies": {
-    "next": "16.4.5",
+    "next": "16.5.0",
     "nextra": "4.6.1",
     "nextra-theme-docs": "4.6.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
-    "@types/react": "19.3.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "pagefind": "1.6.0",
     "patch-package": "8.0.1",
@@ -31,7 +31,7 @@
     "@xmldom/xmldom": "0.9.12",
     "katex": "0.19.1",
     "@ts-morph/common": {
-      "minimatch": "11.0.4"
+      "minimatch": "11.0.10"
     }
   },
   "engines": {
