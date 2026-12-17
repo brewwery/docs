@@ -88,6 +88,8 @@ Keep everything current:
 - The page header says when that count was last read; background checks only run `brew outdated` and never change anything
 - The Dock badge can be switched off in **Settings → Dock**
 
+**Upgrade results:** The progress panel and History show the installed version observed for each selected package. A failed command can still leave some packages **Updated** and others **Unchanged**. **Not run** means the command for that group never started. **Could not verify** means Brewwery could not confirm the result. These results do not trigger an automatic retry or rollback.
+
 <ThemeImage
   light="/screenshots/Updates-Light.png"
   dark="/screenshots/Updates.png"

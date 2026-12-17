@@ -2,7 +2,7 @@
 
 Documentation site for [Brewwery](https://www.brewwery.com) — the native macOS app for Homebrew.
 
-The docs cover installing and updating Brewwery 1.2.0, Homebrew basics and commands, troubleshooting, the security model, the Swift architecture, and development and release workflows.
+The docs cover installing and updating Brewwery 1.3.0, Homebrew basics and commands, troubleshooting, the security model, the Swift architecture, and development and release workflows.
 
 Hosted at [docs.brewwery.com](https://docs.brewwery.com).
 
@@ -12,7 +12,7 @@ Hosted at [docs.brewwery.com](https://docs.brewwery.com).
 
 ## Stack
 
-- [Next.js 16.5.0](https://nextjs.org)
+- [Next.js 16.5.2](https://nextjs.org)
 - [Nextra 4.6.1](https://nextra.site) (docs theme)
 - React 19.3.1 and TypeScript 6 (compatible with Nextra’s Twoslash dependency)
 - Pagefind 1.6.0 for full-text search

@@ -27,7 +27,7 @@ Brewwery is signed with an Apple Developer ID and notarized by Apple, so it open
 
 ## First launch
 
-1. **Homebrew detection** — Brewwery looks for `brew` in this order: a custom path you saved in Settings, `/opt/homebrew/bin/brew`, `/usr/local/bin/brew`, and finally `brew` on your `PATH`.
+1. **Homebrew detection**: Brewwery uses your saved custom path if you set one. Otherwise, it checks `/opt/homebrew/bin/brew` (Apple Silicon), `/usr/local/bin/brew` (Intel), and finally `brew` on your `PATH`.
 2. **Dashboard** — once Homebrew is found, the Dashboard shows its version, your installed formulae and casks, running services, and pending updates.
 3. **Homebrew not found** — if no working `brew` is found, Brewwery shows the paths it checked. Install Homebrew from [brew.sh](https://brew.sh), or set a custom path as described below, then click **Refresh data**.
 
@@ -42,18 +42,20 @@ If Homebrew lives somewhere unusual:
 
 Click **Reset** to go back to automatic detection.
 
+**Validate** checks the draft path without changing your active installation. If the saved executable becomes unavailable, Brewwery asks you to correct the path or use **Reset** instead of silently switching installations. After changing installations, review any selected upgrades, cleanup previews or Brewfile comparisons again.
+
 ## Updates
 
 Brewwery checks for new versions of itself automatically and installs them through [Sparkle](https://sparkle-project.org), the standard update framework for Mac apps. You can turn automatic checks off, opt into pre-release versions, or check right away in **Settings → Application updates**, or with **Brewwery → Check for Updates…** in the menu bar.
 
 Application updates are separate from Homebrew: updating Brewwery never touches your packages, and upgrading packages never updates Brewwery.
 
-To update a native installation, including **1.1.1**, to **1.2.0**:
+To update from **1.2.0** or an earlier native version to **1.3.0**:
 
 1. Finish any running Homebrew operation and open Brewwery from **Applications**, not from the mounted DMG.
 2. Open **Settings → Application updates → Check for updates now**.
 3. Review the release notes, then let Sparkle download, verify, install, and relaunch the app.
-4. Check **Settings → About** for version **1.2.0** (build 120).
+4. Check **Settings → About** for version **1.3.0** (build 130).
 
 Settings, Favorites, and History keep their existing locations. Do not delete app data to update. If the update is unavailable, the DMG is the manual fallback: quit Brewwery and replace only the app in Applications.
 

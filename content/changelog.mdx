@@ -2,6 +2,17 @@
 
 All notable changes to Brewwery.
 
+## v1.3.0 - Per-package results and safer confirmations
+
+December 17, 2026. Build 130, for macOS 14 or later. [Release and notarized DMG](https://github.com/brewwery/brewwery/releases/tag/v1.3.0) · [Update from 1.2.0](/getting-started#updates).
+
+- Upgrade selected records the observed result for each package separately from the command status. If Homebrew upgraded jq, left redis unchanged and stopped before launching the cask command, History shows **Updated** for jq, **Unchanged** for redis and **Not run** for iTerm2. Missing data is **Could not verify**.
+- Cleanup, selected upgrades and Brewfile installs check the original Homebrew executable and prefix. Settings only applies a custom path on Save. Changing the path clears old previews, comparisons and selections.
+- A failed Brewfile comparison now offers Retry. Brewwery checks the plan again before running the install.
+- Missing package names, cask tokens or invalid tap names block Brewfile installation. Incomplete update data keeps the previous count and check time. Dashboard counts and previews exclude pinned packages.
+- Check for updates shows progress through the metadata and package checks. Short lists no longer clip Actions. Failed Details lookups leave Search usable. When several versions are installed, Packages prefers the linked version or shows the alternatives.
+- The optional **Donate** link below Settings opens PayPal in your browser. You choose the amount. All features remain free.
+
 ## v1.2.0 - Selected Upgrades & Interrupted Operations
 
 December 5, 2026. Build 120, for macOS 14 or later. [Release and notarized DMG](https://github.com/brewwery/brewwery/releases/tag/v1.2.0).
