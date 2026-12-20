@@ -72,11 +72,23 @@ The progress panel stays open with the error, and bounded output is saved in **H
 
 ## The Dock badge and the app disagree
 
-Since 1.0.1 the badge, sidebar, status bar, and menu bar share the same outdated list. If the number looks wrong, refresh the list: it is re-read in the background every 30 minutes, and `⌘R` on the Updates page re-reads it now. Report a persistent mismatch with the installed app version and a screenshot.
+The Dock, sidebar, status bar and menu bar count the same eligible packages. Search and filters change the rows you see, not the total. Check **Pinned** and **Ignored** for packages excluded from the count. Choose **Restore** to undo an ignore or snooze.
+
+Press `⌘R` in Updates to refresh the list now. The background interval is configurable in **Settings → Homebrew updates** and defaults to 30 minutes.
 
 The count also only knows about updates Homebrew has already fetched. Run **Check for updates** on the Updates page to run `brew update` first.
 
 To hide the badge entirely, turn it off in **Settings → Dock**.
+
+## No package notification appeared
+
+1. Keep Brewwery running. Enable **Notify me about new package updates** under **Settings → Homebrew updates**. The separate **Application updates** setting controls Sparkle, not package alerts.
+2. Check **System Settings → Notifications → Brewwery** in macOS and review your Focus settings.
+3. Check whether a new eligible version is available. Restarting does not repeat an alert for the same version. Pinned, ignored and snoozed packages stay silent.
+
+## A package is missing from Review remaining
+
+Reset the filters in History and check the original upgrade result. Only **Unchanged** and **Not run** packages with matching versions on the original Homebrew installation can be selected. If the version changed or the result could not be verified, refresh Updates and review the current package manually.
 
 ## Brewwery does not update itself
 
@@ -93,7 +105,7 @@ Version 1.1.1 saves JSON in the background and shows read/write failures instead
 
 New changes remain in memory after a failed write. Normal quit waits for pending saves; if a save failed, keep the app open and retry unless you explicitly want to discard unsaved changes. Force-quit or power loss can lose pending changes.
 
-If a JSON file cannot be read, a later save first preserves it as an `.unreadable-<UUID>.bak` file. Keep that backup if you need to recover previous data. Initial JSON loading and manual History export are still synchronous.
+If a JSON file cannot be read, a later save first preserves it as an `.unreadable-<UUID>.bak` file. Keep that backup if you need to recover previous data. If History export fails, choose a writable location outside Brewwery's data folder and try again.
 
 ## Starting over
 

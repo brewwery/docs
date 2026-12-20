@@ -1,6 +1,6 @@
 # Architecture
 
-Brewwery 1.3.0 is a native macOS application written in Swift 6 with SwiftUI, AppKit, and Foundation. There is no Electron, Node.js, Rust, web view, or JavaScript bridge. The native 1.x app replaces the 0.9.x Electron app.
+Brewwery 1.4.0 is a native macOS application written in Swift 6 with SwiftUI, AppKit, and Foundation. There is no Electron, Node.js, Rust, web view, or JavaScript bridge. The native 1.x app replaces the 0.9.x Electron app.
 
 ## Overview
 
@@ -80,10 +80,20 @@ Owns installs, uninstalls, upgrades, service actions, cleanup, metadata updates,
 | `SettingsStore` | `UserDefaults` (`com.brewwery.app`) |
 | `HistoryStore` | `~/Library/Application Support/Brewwery/history.json`, newest 100 entries |
 | `FavoritesStore` | `~/Library/Application Support/Brewwery/favorites.json` |
+| `IgnoredUpdateStore` | `~/Library/Application Support/Brewwery/ignored-updates.json`, version and snooze rules by installation |
+| `NotifiedUpdateStore` | `~/Library/Application Support/Brewwery/notified-updates.json`, announced package versions by installation |
 
 `JSONPersistence` coordinates snapshots on the main actor. JSON encoding, recovery copies, and atomic file writes execute on one serial utility queue. Each store keeps at most one in-flight write and the latest pending snapshot; a completed older write cannot erase a newer pending change.
 
-Normal quit waits for pending saves using AppKit's deferred termination reply. On failure, changes stay in memory and the UI offers Retry; quitting then requires a choice to discard them. Unreadable JSON is preserved as an `.unreadable-<UUID>.bak` file before replacement. Force-quit and power loss can still lose unsaved changes. Initial JSON loading and manual History export remain synchronous.
+Normal quit waits for pending saves using AppKit's deferred termination reply. On failure, changes stay in memory and the UI offers Retry; quitting then requires a choice to discard them. Unreadable JSON is preserved as an `.unreadable-<UUID>.bak` file before replacement. Force-quit and power loss can still lose unsaved changes.
+
+Initial JSON loading and History export run off the main actor. The app loads saved rules before checking packages. History groups related upgrade commands in the view; export takes a snapshot of all retained entries, not the filtered view.
+
+### Package updates
+
+`UpdatesModel` excludes pinned, ignored and snoozed packages from the shared count, bulk selections and notifications. A review uses the original package results to match a fresh list from the same installation, not to replay a stored command. Confirmation rechecks the selection before starting named formula and cask commands.
+
+`PackageNotifications` requests macOS permission only on opt-in. It records delivered versions separately from operation History so another check or restart does not repeat an alert.
 
 ### AppKit integration
 

@@ -79,16 +79,21 @@ Manage the extra repositories Homebrew installs from:
 
 ### Updates
 
-Keep everything current:
+**Refresh list** reads the versions Homebrew already knows about. **Check for updates** asks for confirmation, runs `brew update` to fetch package information, then checks the list again. Neither action upgrades installed packages.
 
-- Every outdated formula and cask with installed and latest versions
-- Upgrade one package, choose several with **Upgrade selected**, or choose **Upgrade all**. Selected upgrades show the named commands before running; pinned formulae are excluded. A failure or cancellation stops the remaining batch. Homebrew may still update dependencies and installed dependents.
-- **Check for updates** runs `brew update` to refresh Homebrew's package information, after confirmation
-- The same count appears next to Updates in the sidebar, in the status bar, in the menu bar, and on the Dock icon — all four read one list
-- The page header says when that count was last read; background checks only run `brew outdated` and never change anything
-- The Dock badge can be switched off in **Settings → Dock**
+- Search by package name or choose **Formulae**, **Casks** or **Pinned**. **Select all visible** skips pinned packages. Filtering out a checked package clears its selection.
+- Upgrade one package or confirm the names under **Upgrade selected**. To use **Upgrade all**, return to **All**, leave any remaining-packages review, clear the search and deselect any checked packages.
+- **Upgrade all** lists eligible names instead of running a bare `brew upgrade`. Pinned, ignored and snoozed packages are not targets. Homebrew may still update dependencies and installed dependents. A failure or cancellation stops the rest of the batch.
+
+**Hide an update:** In the package's actions menu, **Ignore this version** skips only the offered version. **Snooze for 7 days** also hides newer versions during that time. Both persist after a restart. Choose **Updates → Ignored → Restore** to bring a package back early. These preferences do not pin packages in Homebrew.
+
+**Notifications:** Under **Settings → Homebrew updates**, choose checks every 30 minutes (default), 1 hour, 6 hours or 24 hours while Brewwery is running. Turn on **Notify me about new package updates** and allow macOS notifications to receive alerts. Already announced versions stay quiet across restarts. Clicking an alert opens Updates with no packages selected.
+
+The sidebar, status bar, menu bar and Dock count only eligible updates. Pinned and hidden packages are excluded from both counts and notifications. Search filters do not change the total. Turn off just the Dock badge under **Settings → Dock**.
 
 **Upgrade results:** The progress panel and History show the installed version observed for each selected package. A failed command can still leave some packages **Updated** and others **Unchanged**. **Not run** means the command for that group never started. **Could not verify** means Brewwery could not confirm the result. These results do not trigger an automatic retry or rollback.
+
+**Review remaining:** Suppose jq updated, redis stayed on its previous version and iTerm2 never ran. Open the progress panel or the upgrade in [History](#history), even after a restart. Choose **Review remaining**. Brewwery checks the original installation and versions. If both still match and are eligible, only redis and iTerm2 are selected. Review the commands and confirm **Upgrade selected**. Nothing runs just by opening the review.
 
 <ThemeImage
   light="/screenshots/Updates-Light.png"
@@ -141,10 +146,11 @@ A reference of common Homebrew commands with a short explanation and a copy butt
 A local log of every operation Brewwery runs:
 
 - Command, target, status, time, and bounded output for each operation, with a marker when output was trimmed
-- Filters for failed and cancelled operations, and for installs, uninstalls, upgrades, pins, metadata updates, taps, services, cleanup, doctor, and Brewfile exports and installs
+- A summary for each group of upgrades, with per-package results separate from command status
+- Filters for operation, status and package result. **Review remaining** uses only matching results.
 - **Report** on a failed entry opens a problem report with its output
-- Search across commands and output
-- Export the log as JSON, or clear it
+- Search by package name or log text
+- **Export JSON** saves the entire retained history in the background, even when filters are active. Choose a location outside Brewwery's data folder.
 
 History keeps the 100 most recent operations locally. Saves run in the background, and read/write errors are visible with Retry. Normal quit waits for pending saves; force-quit or power loss can still lose changes not yet written. Nothing is uploaded automatically, but you can export History or choose output to share in a problem report.
 
@@ -153,6 +159,7 @@ History keeps the 100 most recent operations locally. Saves run in the backgroun
 - **Homebrew** — detection status, version, prefix, architecture, the paths Brewwery checked, and a validated custom path
 - **Appearance** — System, Dark, or Light
 - **Dock** — show or hide the outdated package count on the Dock icon
+- **Homebrew updates** — choose a check interval and opt into package notifications
 - **Application updates** — automatic checks, pre-release versions, and **Check for updates now**
 - **History** — export or clear
 - **About** — version, channel, licenses, [by Made Büro](https://github.com/madeburo), **Report a problem…**, **Copy diagnostics**, and links to the website and release notes
@@ -186,7 +193,7 @@ You press Send or Submit yourself — Brewwery has no server and sends nothing i
 
 ## Languages
 
-Brewwery follows the language set in macOS. It is available in English and German; French, Spanish, and Portuguese are planned for the next version. To use a different language for Brewwery only, choose it in **System Settings › General › Language & Region › Applications**.
+Brewwery follows the language set in macOS. It is available in English, German, French, Spanish and Portuguese. To use a different language for Brewwery only, choose it in **System Settings › General › Language & Region › Applications**.
 
 ## Keyboard
 

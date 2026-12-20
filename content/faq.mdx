@@ -66,7 +66,15 @@ Yes, both formulae and casks, with a confirmation, live output, and a record in 
 
 ### Does Brewwery update Homebrew automatically?
 
-No. `brew update` only runs when you click **Check for updates** and confirm. Background checks for the Dock badge only read `brew outdated`.
+No. **Check for updates** in Updates asks before running `brew update`. Background checks use `brew outdated` to refresh the count and optional package alerts. They never install upgrades.
+
+### Can I skip an update without pinning a package?
+
+Yes. **Ignore this version** skips one release. **Snooze for 7 days** also hides newer versions during the week. Use **Updates → Ignored → Restore** to reverse either choice. These rules apply in Brewwery, not to commands you run in Terminal.
+
+### Can I retry just the unfinished packages?
+
+Open the upgrade in **History** and choose **Review remaining**. Check the matching packages and confirm **Upgrade selected**. [See a partial upgrade example](/features#updates).
 
 ### Can I manage taps?
 

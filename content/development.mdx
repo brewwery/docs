@@ -95,13 +95,15 @@ Keep a backup of the Sparkle private key. Without it, installed copies cannot re
 
 ## Clean-profile install and restart QA
 
-The 1.1.1 bundle accepts an isolated profile:
+Test the packaged app with an isolated profile:
 
 ```bash
-dist/Brewwery.app/Contents/MacOS/Brewwery --qa-profile clean-111 -ApplePersistenceIgnoreState YES
+dist/Brewwery.app/Contents/MacOS/Brewwery --qa-profile clean-140 -ApplePersistenceIgnoreState YES
 ```
 
 Use a new profile name for a clean run. Favorites and History live under `~/Library/Application Support/Brewwery QA/<name>/`; app preferences use `com.brewwery.qa.<name>`. Quit normally and relaunch with the same name to check persistence. The window identifies the QA profile, window-frame autosaving is disabled, and Sparkle is off.
+
+Package notifications start off. A QA profile has its own preference and record of announced versions, but the macOS notification permission applies to every copy of the app.
 
 This does not isolate Homebrew itself. Do not install, remove, upgrade, or change services in a QA profile against a working installation. A clean-profile check also does not replace a fresh-account Gatekeeper test, Intel/macOS 14 testing, or a Sparkle update test.
 

@@ -42,11 +42,12 @@ For the complete list, see `brew help` or the [official manual](https://docs.bre
 | `brew outdated` | List packages with newer versions | Updates |
 | `brew upgrade <formula>` | Upgrade one formula | Updates → Upgrade |
 | `brew upgrade --cask <cask>` | Upgrade one cask | Updates → Upgrade |
-| `brew upgrade` | Upgrade everything | Updates → Upgrade all |
+| `brew upgrade --formula <names...>` | Upgrade named formulae | Updates → Upgrade selected or Upgrade all |
+| `brew upgrade --cask <names...>` | Upgrade named casks | Updates → Upgrade selected or Upgrade all |
 | `brew pin <formula>` | Hold a formula at its current version | Package details → Pin version |
 | `brew unpin <formula>` | Allow a pinned formula to upgrade again | Package details → Unpin version, or Updates → Unpin |
 
-`brew update` only refreshes information — it does not upgrade anything. Run `brew upgrade` afterwards to install new versions.
+`brew update` refreshes package information without upgrading installed packages. In Brewwery 1.4.0, **Upgrade all** runs named commands for eligible packages. A bare `brew upgrade` in Terminal does not honor Brewwery's ignore or snooze settings.
 
 ## Taps
 

@@ -1,6 +1,14 @@
 # Roadmap
 
-## Current: v1.3.0 - Per-package results and safer confirmations
+## Current: v1.4.0 - Smart Updates
+
+- Filter and select visible updates. Ignore a version or snooze a package for seven days.
+- Review the remaining targets of a partial upgrade from History, even after restarting.
+- Choose a background check interval and opt into macOS package notifications.
+- Search and filter grouped History. Load JSON and export full history in the background.
+- Use the app in French, Spanish or Portuguese as well as English and German.
+
+## v1.3.0 - Per-package results and safer confirmations
 
 - Show per-package results in the progress panel and History, even after partial upgrades.
 - Keep confirmations tied to the installation you reviewed and recheck Brewfiles before installing.
@@ -43,8 +51,7 @@ Brewwery 1.0 is a complete native rewrite in Swift:
 ## Next
 
 - **Release QA** - hardware verification on Intel and macOS 14, a full manual VoiceOver pass, and installed-release Sparkle update/relaunch checks. Universal binary verification is not a substitute for these tests.
-- **Persistence follow-up** - initial JSON reads and manual History export still run synchronously. Background writes do not protect pending changes from force-quit or power loss.
-- **French, Spanish, and Portuguese** — the next interface languages, followed by the other languages of [brewwery.com](https://www.brewwery.com)
+- **Localization** - review translations in context and expand to more languages from [brewwery.com](https://www.brewwery.com).
 
 Priorities follow feedback. Suggest a feature in [GitHub Discussions](https://github.com/brewwery/brewwery/discussions) or pick up an [issue](https://github.com/brewwery/brewwery/issues).
 

@@ -45,7 +45,7 @@ Package, cask, service, tap, and search identifiers reject spaces, shell metacha
 | --- | --- |
 | Install a formula or cask | Yes |
 | Uninstall a formula or cask | Yes |
-| Upgrade one package or all packages | Yes |
+| Upgrade one, selected or all eligible packages | Yes, with named targets |
 | `brew update` | Yes |
 | Start, stop, or restart a service | Yes |
 | Add or remove a tap | Yes |
@@ -105,8 +105,8 @@ brew install --cask <cask>
 brew uninstall <formula>
 brew uninstall --cask <cask>
 brew upgrade <formula>
-brew upgrade --cask <cask>
-brew upgrade
+brew upgrade --formula <formula> [more formulae...]
+brew upgrade --cask <cask> [more casks...]
 brew tap <owner/repository>
 brew untap <owner/repository>
 brew services start|stop|restart <service>
@@ -117,7 +117,7 @@ brew bundle dump --force --file=<path>
 brew bundle install --no-upgrade --file=<path>   # only a list Brewwery wrote itself
 ```
 
-The Dock badge runs only `brew outdated --json=v2`.
+Background package checks read `brew outdated --json=v2` without installing updates. Clicking a package notification opens Updates with no selection. **Upgrade all** excludes hidden and pinned targets and does not run an unrestricted `brew upgrade`. Homebrew can still change dependencies and installed dependents.
 
 ## External links
 
@@ -140,9 +140,13 @@ Package homepages reported by Homebrew use a separate check for a well-formed HT
 | Settings | `~/Library/Preferences/com.brewwery.app.plist` |
 | Operation history (last 100, output trimmed) | `~/Library/Application Support/Brewwery/history.json` |
 | Favorites | `~/Library/Application Support/Brewwery/favorites.json` |
+| Ignore and snooze rules | `~/Library/Application Support/Brewwery/ignored-updates.json` |
+| Package versions already announced | `~/Library/Application Support/Brewwery/notified-updates.json` |
 | Logs | Unified logging, subsystem `com.brewwery.app` |
 
 Favorites and History encode and save JSON on a serial background queue. Normal quit waits for pending writes; failures show Retry, and unreadable JSON is backed up before replacement. Unsaved changes can still be lost on force-quit or power loss.
+
+**Export JSON** includes all retained History entries, including output hidden by the current filters. Review the file for private details before sharing it. Brewwery rejects exports into its own state directory.
 
 These files are not uploaded automatically. Sparkle checks the appcast and downloads app updates; automatic checks can be disabled in Settings. Homebrew fetches metadata and packages. Opening a website, package homepage, GitHub issue, or email is user-initiated. Review diagnostics and problem reports before sharing them. The website's analytics policy is separate from the desktop app.
 
