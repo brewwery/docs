@@ -2,7 +2,7 @@
 
 Documentation site for [Brewwery](https://www.brewwery.com) — the native macOS app for Homebrew.
 
-The docs cover installing and updating Brewwery 1.4.0, Smart Updates, package notifications, Homebrew commands, troubleshooting, the security model, the Swift architecture, and development and release workflows.
+The docs cover installing and updating Brewwery 1.5.0, Upgrade Impact, disk usage, the menu bar, Smart Updates, notifications, Homebrew commands, troubleshooting, the security model, the Swift architecture, and development and release workflows.
 
 Hosted at [docs.brewwery.com](https://docs.brewwery.com).
 

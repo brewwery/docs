@@ -1,6 +1,6 @@
 # Architecture
 
-Brewwery 1.4.0 is a native macOS application written in Swift 6 with SwiftUI, AppKit, and Foundation. There is no Electron, Node.js, Rust, web view, or JavaScript bridge. The native 1.x app replaces the 0.9.x Electron app.
+Brewwery 1.5.0 is a native macOS application written in Swift 6 with SwiftUI, AppKit, and Foundation. There is no Electron, Node.js, Rust, web view, or JavaScript bridge. The native 1.x app replaces the 0.9.x Electron app.
 
 ## Overview
 
@@ -61,13 +61,19 @@ A closed enum with one case per supported command. Each case validates its dynam
 
 ### HomebrewDetector
 
-Finds `brew` in this order: a saved custom path, `/opt/homebrew/bin/brew`, `/usr/local/bin/brew`, then `brew` on `PATH`. A custom path is only used after it passes validation.
+Finds `brew` in this order: a saved custom path, `/opt/homebrew/bin/brew`, `/usr/local/bin/brew`, then `brew` on `PATH`. Startup reads can share the initial custom-path validation for the same executable. That result does not authorize a change. The executable, resolved path and prefix are checked again before a mutation.
+
+### On-demand storage and menu data
+
+`DiskUsageScanner` runs off the main thread only on request. It validates the Cellar, Caskroom and cache paths, skips symlinks and mounted subtrees, and measures storage separately from Homebrew's cleanup estimate. The scan does not authorize deletion.
+
+`StatusMenu` reads existing models for updates, progress, service status and grouped History. Opening the menu does not trigger a second inventory load or run a Homebrew command.
 
 ### HomebrewRunner and ChildProcess
 
 Runs `brew` with `posix_spawn` in its own process group, with the environment Homebrew needs plus `HOMEBREW_NO_AUTO_UPDATE=1` and `HOMEBREW_NO_ANALYTICS=1`. Short commands capture their output; long operations stream standard output and standard error as an `AsyncStream`. Cancelling sends `SIGTERM` to the whole process group and `SIGKILL` five seconds later if needed, so child processes such as `curl` and `git` stop too.
 
-Buffered commands are cancellable and enforce a 16 MB limit per pipe, returning an explicit error rather than truncated JSON. Reads have a 60-second timeout, short mutations five minutes, and custom-path probes ten seconds. Streaming pipes and pending UI output are bounded. The runner independently refuses overlapping mutations and waits for the child to exit before releasing its slot.
+Buffered commands are cancellable and enforce a 16 MB limit per pipe, returning an explicit error rather than truncated JSON. Reads have a 60-second timeout, short mutations five minutes, and custom-path probes ten seconds. Streaming pipes and pending UI output are bounded. The runner independently refuses overlapping mutations. On cancellation it waits for the process group to stop, even if the leader exited and the output pipes closed first.
 
 ### OperationCoordinator
 
@@ -88,6 +94,8 @@ Owns installs, uninstalls, upgrades, service actions, cleanup, metadata updates,
 Normal quit waits for pending saves using AppKit's deferred termination reply. On failure, changes stay in memory and the UI offers Retry; quitting then requires a choice to discard them. Unreadable JSON is preserved as an `.unreadable-<UUID>.bak` file before replacement. Force-quit and power loss can still lose unsaved changes.
 
 Initial JSON loading and History export run off the main actor. The app loads saved rules before checking packages. History groups related upgrade commands in the view; export takes a snapshot of all retained entries, not the filtered view.
+
+`UpgradeImpact` compares installed versions by package kind and name, excluding selected targets. Ambiguous or missing records can make the comparison incomplete. History stores the observed changes separately from the selected results used by **Review remaining**. Entries written before 1.5.0 do not acquire inferred results.
 
 ### Package updates
 

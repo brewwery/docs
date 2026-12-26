@@ -102,6 +102,14 @@ Swift 6, SwiftUI, and AppKit, with Sparkle for app updates. There is no Electron
 
 Versions up to 0.9.7 used Electron, React, and a Rust core. The native rewrite makes Brewwery much smaller and lighter and more at home on macOS, and it made signing, notarization, universal builds, and automatic updates straightforward — while keeping every feature and the same security rules.
 
+### Can I scan disk usage without removing anything?
+
+Yes. [Scan disk usage](/features#cleanup) measures Homebrew storage and shows the five largest packages. The estimate of space you could free is separate. Deleting files requires a fresh preview and confirmation.
+
+### Why is a package I did not select listed in History?
+
+[Upgrade Impact](/features#updates) reports other observed version changes separately. For example, Homebrew can update a dependency. This does not add the package to your selection or to **Review remaining**.
+
 ### Which Homebrew versions are supported?
 
 Current Homebrew releases. When a Homebrew version rejects `brew list --json=v2`, Brewwery falls back to `brew list --versions --json`.

@@ -2,6 +2,18 @@
 
 All notable changes to Brewwery.
 
+## v1.5.0 - Upgrade Impact, disk usage and the menu bar
+
+December 26, 2026. Build 150, for macOS 14 or later. [Release and notarized DMG](https://github.com/brewwery/brewwery/releases/tag/v1.5.0) · [Update from 1.4.0](/getting-started#updates).
+
+- [Upgrade Impact](/features#updates) shows other detected version changes separately from the selected results, including after a partial upgrade. Search for those packages in History. They are never added to **Review remaining**.
+- [Scan disk usage](/features#cleanup) shows Homebrew storage, the five largest packages and an independent estimate of potential savings. A scan never removes files.
+- [Menu bar](/features#menu-bar) shows eligible updates, live progress, services and recent activity using the last known data. Choose a row to open it in Brewwery.
+- Dashboard starts faster with a custom Homebrew path. Brewwery rechecks the selected installation before making changes.
+- Cleanup requires a new review if the preview changes. Cancelled operations keep their slot until the process group stops.
+
+The universal release includes Apple Silicon and Intel binaries. [Release QA](https://github.com/brewwery/brewwery/blob/main/docs/QA-1.5.0.md) describes the tested environments.
+
 ## v1.4.0 - Smart Updates and package notifications
 
 December 20, 2026. Build 140, for macOS 14 or later. [Release and notarized DMG](https://github.com/brewwery/brewwery/releases/tag/v1.4.0) · [Update from 1.3.0](/getting-started#updates).

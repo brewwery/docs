@@ -93,7 +93,9 @@ The sidebar, status bar, menu bar and Dock count only eligible updates. Pinned a
 
 **Upgrade results:** The progress panel and History show the installed version observed for each selected package. A failed command can still leave some packages **Updated** and others **Unchanged**. **Not run** means the command for that group never started. **Could not verify** means Brewwery could not confirm the result. These results do not trigger an automatic retry or rollback.
 
-**Review remaining:** Suppose jq updated, redis stayed on its previous version and iTerm2 never ran. Open the progress panel or the upgrade in [History](#history), even after a restart. Choose **Review remaining**. Brewwery checks the original installation and versions. If both still match and are eligible, only redis and iTerm2 are selected. Review the commands and confirm **Upgrade selected**. Nothing runs just by opening the review.
+**Upgrade Impact:** After a selected upgrade, **Other detected changes** compares installed versions outside your selection. For example, if `openssl@3` moved from 3.5.0 to 3.5.1, it appears separately in the progress panel and [History](#history), even if the upgrade failed halfway. This is a before-and-after comparison, not proof of what caused a change. An incomplete inventory can leave changes unverified.
+
+**Review remaining:** Suppose jq updated, redis stayed on its previous version and iTerm2 never ran. Open the progress panel or the upgrade in [History](#history), even after a restart. Choose **Review remaining**. Brewwery rechecks the installation, versions and eligibility. Only redis and iTerm2 can be selected in this example. Neither jq nor `openssl@3` is added. Review the commands and confirm **Upgrade selected**. Nothing runs just by opening the review.
 
 <ThemeImage
   light="/screenshots/Updates-Light.png"
@@ -119,7 +121,11 @@ Control background services installed with Homebrew, such as databases and cache
 
 ### Cleanup
 
-Brewwery runs a dry run (`brew cleanup -n`) to show what would be removed. Each cleanup needs its own fresh preview and confirmation. Files already removed cannot be restored by Brewwery.
+Choose **Scan disk usage** to measure the Cellar, Caskroom and Homebrew cache in the background. The scan runs only on request. You can cancel it. It never removes files or authorizes cleanup.
+
+The five largest packages show what takes up space, not what you can safely remove. **Estimated savings** comes from Homebrew's dry run. **Unknown** means Homebrew did not provide an estimate.
+
+To remove old files, choose **Preview cleanup** and review what `brew cleanup -n` reports. Each run needs confirmation. Brewwery rechecks the plan before deletion. If it changed, review a new preview and confirm again. Brewwery cannot restore files already removed.
 
 ### Doctor
 
@@ -149,7 +155,7 @@ A local log of every operation Brewwery runs:
 - A summary for each group of upgrades, with per-package results separate from command status
 - Filters for operation, status and package result. **Review remaining** uses only matching results.
 - **Report** on a failed entry opens a problem report with its output
-- Search by package name or log text
+- Search by package name, including other detected changes, or by log text
 - **Export JSON** saves the entire retained history in the background, even when filters are active. Choose a location outside Brewwery's data folder.
 
 History keeps the 100 most recent operations locally. Saves run in the background, and read/write errors are visible with Retry. Normal quit waits for pending saves; force-quit or power loss can still lose changes not yet written. Nothing is uploaded automatically, but you can export History or choose output to share in a problem report.
@@ -176,7 +182,7 @@ Installs, uninstalls, upgrades, service actions, and cleanup run as operations:
 
 - Output streams live into a progress panel at the bottom of the window
 - Only one operation that changes Homebrew runs at a time within Brewwery, including metadata updates, tap changes, and pinning; this does not lock operations started in Terminal or another app
-- **Cancel** stops Homebrew and every process it started, such as downloads
+- **Cancel** signals the Homebrew process group. Brewwery waits for it to stop before allowing another change. Completed work is not rolled back.
 - Each kind of operation has a safety timeout: 45 minutes for install and upgrade, 90 minutes for a Brewfile install, 15 minutes for uninstall, 30 minutes for cleanup, and 5 minutes for services
 - The panel closes by itself when an operation succeeds; failures stay open with bounded output and a **Report this failure** button
 - Lists refresh after a failure or cancellation because Homebrew may have completed part of the operation
@@ -209,11 +215,11 @@ Brewwery follows the language set in macOS. It is available in English, German, 
 
 ## Menu bar
 
-Brewwery adds an item to the menu bar with quick access to:
+Open the Brewwery icon near the clock to see the last known state. Opening the menu and its submenus does not run Homebrew.
 
-- Open Brewwery
-- Check for updates, with the number of outdated packages beside it
-- Run doctor
-- Report a problem
-- Settings
-- Quit
+- **Updates** shows the last check and up to ten eligible packages. Choose a package to filter the Updates page. **Check for updates** asks before running `brew update`; it does not upgrade packages.
+- While an operation is running, choose its progress row to return to it.
+- **Services** shows up to ten services, running first. Choose one to find it on the Services page.
+- **Recent Activity** shows the five latest operations. A grouped upgrade appears once with its package results. Choosing an entry opens History without repeating the command.
+
+The menu also opens the main window, Doctor, Settings and problem reporting, and lets you quit Brewwery.

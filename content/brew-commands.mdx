@@ -47,7 +47,7 @@ For the complete list, see `brew help` or the [official manual](https://docs.bre
 | `brew pin <formula>` | Hold a formula at its current version | Package details → Pin version |
 | `brew unpin <formula>` | Allow a pinned formula to upgrade again | Package details → Unpin version, or Updates → Unpin |
 
-`brew update` refreshes package information without upgrading installed packages. In Brewwery 1.4.0, **Upgrade all** runs named commands for eligible packages. A bare `brew upgrade` in Terminal does not honor Brewwery's ignore or snooze settings.
+`brew update` refreshes package information without upgrading installed packages. In Brewwery, **Upgrade all** runs named commands for eligible packages. A bare `brew upgrade` in Terminal does not honor Brewwery's ignore or snooze settings.
 
 ## Taps
 
@@ -70,7 +70,8 @@ For the complete list, see `brew help` or the [official manual](https://docs.bre
 
 | Command | What it does | In Brewwery |
 | --- | --- | --- |
-| `brew cleanup -n` | Show what cleanup would remove | Cleanup → Preview cleanup |
+| `brew --cellar`, `brew --caskroom`, `brew --cache` | Locate Homebrew storage directories | Cleanup → Scan disk usage |
+| `brew cleanup -n` | Preview removals and estimate potential savings | Cleanup → Preview cleanup or Scan disk usage |
 | `brew cleanup` | Remove old versions and caches | Cleanup → Run cleanup |
 | `brew doctor` | Check your installation for problems | Doctor |
 | `brew config` | Show Homebrew's configuration | Settings, Copy diagnostics |

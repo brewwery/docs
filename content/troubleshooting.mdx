@@ -43,7 +43,11 @@ Brewwery runs one operation that changes Homebrew at a time, including metadata 
 
 Large packages can take a long time to download or build. The progress panel shows Homebrew's live output — if it is still changing, the operation is still working.
 
-To stop it, click **Cancel**. Brewwery stops Homebrew and every process it started. Operations also stop by themselves after their safety timeout (45 minutes for install and upgrade).
+Choose **Cancel** and wait for the Homebrew process group to stop. The last line of output can appear before all helpers have exited. Brewwery blocks another change while cancellation finishes. The safety timeout for install and upgrade is 45 minutes.
+
+## Disk usage and estimated savings differ
+
+Disk usage includes files Homebrew still needs. **Estimated savings** comes from a separate dry run and may be unknown. A scan does not approve deletion. If the cleanup plan changed, run **Preview cleanup** again and review it before confirming.
 
 ## Brewwery closed during an operation
 
