@@ -12,13 +12,13 @@ Brewwery opens without Homebrew and explains how to install it, but it needs Hom
 
 Download the latest version from the website:
 
-**[Download Brewwery for macOS](https://www.brewwery.com/download/brewwery.dmg)**
+**[Download Brewwery for macOS](https://www.brewwery.com/download/brewwery.dmg?v=1.6.0)**
 
 Every release is also attached to [GitHub Releases](https://github.com/brewwery/brewwery/releases) as `Brewwery-<version>.dmg`.
 
 ## Install
 
-1. Open `brewwery.dmg`.
+1. Open the downloaded DMG.
 2. Drag **Brewwery** onto the **Applications** folder.
 3. Eject the disk image.
 4. Open Brewwery from Applications or Spotlight.
@@ -50,21 +50,21 @@ Brewwery checks for new versions of itself automatically and installs them throu
 
 Application updates are separate from Homebrew: updating Brewwery never touches your packages, and upgrading packages never updates Brewwery.
 
-To update from **1.4.0** or an earlier native version to **1.5.0**:
+To update from **1.5.0** or an earlier native version to **1.6.0**:
 
 1. Finish any running Homebrew operation and open Brewwery from **Applications**, not from the mounted DMG.
 2. Open **Settings → Application updates → Check for updates now**.
 3. Review the release notes, then let Sparkle download, verify, install, and relaunch the app.
-4. Check **Settings → About** for version **1.5.0** (build 150).
+4. Check **Settings → About** for version **1.6.0** (build 160).
 
-Keep your existing settings, Favorites, History, ignored and snoozed updates, and notification records. Old History entries retain their original results; Brewwery cannot reconstruct other version changes for past upgrades. If Sparkle is unavailable, quit Brewwery and replace only the app in Applications.
+Your settings, Favorites, History, ignored and snoozed updates, and notification records stay in place. History keeps the original results, including other detected changes from 1.5.0. Older upgrades have no Service Health comparison. To record a baseline before your next package upgrade, open [System → Snapshots](/features#snapshots) and choose **Take snapshot**.
 
-For a manual install, download both files from the [official 1.5.0 release](https://github.com/brewwery/brewwery/releases/tag/v1.5.0). From the folder containing both downloads, run `shasum -a 256 -c Brewwery-1.5.0-SHA256SUMS.txt`. Expect `Brewwery-1.5.0.dmg: OK`. Do not install a file that fails this check.
+If Sparkle is unavailable, download the DMG and checksum file from the [official 1.6.0 release](https://github.com/brewwery/brewwery/releases/tag/v1.6.0). In the folder containing both downloads, run `shasum -a 256 -c Brewwery-1.6.0-SHA256SUMS.txt`. Expect `Brewwery-1.6.0.dmg: OK`. Do not install a file that fails this check. Quit Brewwery and replace only the app in Applications.
 
-The website serves the same 8,313,150-byte image as `Brewwery.dmg`. Its SHA-256 is:
+The website serves the same 8,945,414-byte image as `Brewwery.dmg`. For this download, run `shasum -a 256 Brewwery.dmg` and compare the result with this SHA-256:
 
 ```text
-006313eb15af7a46087de1ab0df1c5f014a3523bbbb9b30340e76a632cd3017b
+ef1389b04e8626ed0179a2b5aea6ca3f289a0a845081c11d2f46318aac4e4945
 ```
 
 [Package notifications](/features#updates) are off by default. Enable them separately under **Settings → Homebrew updates**. They do not install packages.
@@ -83,4 +83,4 @@ rm -rf "$HOME/Library/Caches/com.brewwery.app"
 rm -rf "$HOME/Library/Saved Application State/com.brewwery.app.savedState"
 ```
 
-This removes Brewwery's settings, history, and favorites. It does **not** change Homebrew or anything installed with it.
+This removes Brewwery's settings, history, favorites, snapshots, update rules and notification records. It does **not** change Homebrew or anything installed with it.

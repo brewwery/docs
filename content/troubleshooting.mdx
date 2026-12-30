@@ -68,6 +68,16 @@ The progress panel stays open with the error, and bounded output is saved in **H
 | `It seems there is already an App` | A cask's app exists in /Applications from another source; remove it or install in Terminal with `--force` |
 | `requires macOS` | The package does not support your macOS version |
 
+## A service stopped after an upgrade
+
+Check **Service Health** in the progress panel or History. Refresh **Services** to see the current state. If the service still needs a restart, choose **Restart** and review the confirmation. If the installation or formula changed, review it in Services instead of retrying an old action. An incomplete status check does not mean the service stopped.
+
+## I cannot compare or save a snapshot
+
+You need two snapshots of the same Homebrew installation. Check the prefix, choose a later **After** snapshot and then select **Before**. Choose **All** to include unchanged items.
+
+If saving fails, check available space and permissions for `~/Library/Application Support/Brewwery/` and choose **Retry**. An unreadable `environment-snapshots.json` blocks new captures. Preserve the file and restore a known good copy if available before retrying. Do not remove the entire data folder.
+
 ## Services will not start
 
 - Open the service's **File** path in Terminal to check its configuration.

@@ -2,6 +2,17 @@
 
 All notable changes to Brewwery.
 
+## v1.6.0 - Upgrade Preview, Service Health and snapshots
+
+December 30, 2026. Build 160, for macOS 14 or later. [Release and notarized DMG](https://github.com/brewwery/brewwery/releases/tag/v1.6.0) · [Update from 1.5.0](/getting-started#updates).
+
+- [Upgrade Preview](/features#updates) shows versions, possible dependency changes, related running services and commands before confirmation. If a later group changes, review the remaining targets again.
+- [Service Health](/features#services) flags services that stopped or reported an error after an upgrade. Progress and History keep the comparison even after a partial upgrade. Restart requires a separate confirmation.
+- [Disk usage](/features#cleanup) shows individual sizes and a combined total that counts shared dependencies once. Cleanup savings remain a separate estimate.
+- [Environment snapshots](/features#snapshots) compare installed versions and service statuses before and after a change, even after reopening Brewwery. They do not roll back changes.
+
+The universal release includes Apple Silicon and Intel binaries. [Release QA](https://github.com/brewwery/brewwery/blob/main/docs/QA-1.6.0.md) covers the upgrade from 1.5.0 and test limits.
+
 ## v1.5.0 - Upgrade Impact, disk usage and the menu bar
 
 December 26, 2026. Build 150, for macOS 14 or later. [Release and notarized DMG](https://github.com/brewwery/brewwery/releases/tag/v1.5.0) · [Update from 1.4.0](/getting-started#updates).

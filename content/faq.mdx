@@ -72,6 +72,14 @@ No. **Check for updates** in Updates asks before running `brew update`. Backgrou
 
 Yes. **Ignore this version** skips one release. **Snooze for 7 days** also hides newer versions during the week. Use **Updates → Ignored → Restore** to reverse either choice. These rules apply in Brewwery, not to commands you run in Terminal.
 
+### What is the difference between Upgrade Preview and Upgrade Impact?
+
+[Upgrade Preview](/features#updates) estimates what could change and shows the commands before you confirm. Upgrade Impact compares installed versions afterwards. A package listed in the preview may not need an update, and Homebrew can change additional dependencies.
+
+### Can I restore a snapshot?
+
+No. [Environment snapshots](/features#snapshots) compare installed versions and service statuses, not files or databases. They never reinstall a package, roll back changes or restart services.
+
 ### Can I retry just the unfinished packages?
 
 Open the upgrade in **History** and choose **Review remaining**. Check the matching packages and confirm **Upgrade selected**. [See a partial upgrade example](/features#updates).
@@ -104,7 +112,7 @@ Versions up to 0.9.7 used Electron, React, and a Rust core. The native rewrite m
 
 ### Can I scan disk usage without removing anything?
 
-Yes. [Scan disk usage](/features#cleanup) measures Homebrew storage and shows the five largest packages. The estimate of space you could free is separate. Deleting files requires a fresh preview and confirmation.
+Yes. [Scan disk usage](/features#cleanup) measures Homebrew storage. Select packages to count shared dependencies just once. The estimate of space you could free is separate. Deleting files requires a fresh preview and confirmation.
 
 ### Why is a package I did not select listed in History?
 

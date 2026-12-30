@@ -3,9 +3,7 @@
 ## Requirements
 
 - **macOS 14** or later
-- **Xcode 26.6** or later for universal packaging. Isolated tests also pass with Xcode 16.4,
-  but that older SwiftPM toolchain fails to generate this package's universal build graph.
-  This build requirement does not change the app's macOS 14 minimum.
+- **Xcode 27.3** is the toolchain used for 1.6.0 builds and tests. The finished app still targets macOS 14 or later.
 - **Homebrew**, if you want the app to manage real packages — tests never need it
 
 ## Quick start
@@ -99,7 +97,7 @@ Keep a backup of the Sparkle private key. Without it, installed copies cannot re
 Test the packaged app with an isolated profile:
 
 ```bash
-dist/Brewwery.app/Contents/MacOS/Brewwery --qa-profile clean-150 -ApplePersistenceIgnoreState YES
+dist/Brewwery.app/Contents/MacOS/Brewwery --qa-profile clean-160 -ApplePersistenceIgnoreState YES
 ```
 
 Use a new profile name for a clean run. Favorites and History live under `~/Library/Application Support/Brewwery QA/<name>/`; app preferences use `com.brewwery.qa.<name>`. Quit normally and relaunch with the same name to check persistence. The window identifies the QA profile, window-frame autosaving is disabled, and Sparkle is off.

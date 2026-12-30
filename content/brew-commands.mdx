@@ -30,9 +30,12 @@ For the complete list, see `brew help` or the [official manual](https://docs.bre
 | --- | --- | --- |
 | `brew list --formula` | List installed formulae | Packages |
 | `brew list --cask` | List installed casks | Casks |
+| `brew info --installed --json=v2` | Read dependency information for installed packages | Upgrade Preview and disk usage |
 | `brew leaves` | Formulae that nothing else depends on | Packages → Leaves |
 | `brew deps <formula>` | What a formula depends on | Details panel → Dependencies |
 | `brew uses --installed <formula>` | Installed formulae that depend on it | Details panel → Installed dependents |
+
+**Take snapshot** reads the installed formulae, casks and service list. Comparing [saved snapshots](/features#snapshots) runs no Homebrew command.
 
 ## Keep things up to date
 

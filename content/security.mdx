@@ -45,16 +45,17 @@ Package, cask, service, tap, and search identifiers reject spaces, shell metacha
 | --- | --- |
 | Install a formula or cask | Yes |
 | Uninstall a formula or cask | Yes |
-| Upgrade one, selected or all eligible packages | Yes, with named targets |
+| Upgrade one, selected or all eligible packages | Yes, after reviewing the preview and named targets |
 | `brew update` | Yes |
 | Start, stop, or restart a service | Yes |
 | Add or remove a tap | Yes |
 | Pin or unpin a formula | Yes |
 | Install the missing items of a Brewfile | Yes, after the comparison |
 | Scan disk usage | No deletion; starts only on request |
+| Take an environment snapshot | On request; saves versions and service statuses locally |
 | Cleanup | Yes, after a preview. A changed plan requires a new review. |
 
-Each confirmation shows the exact command that will run.
+Homebrew confirmations show the command to run. **Service Health** never restarts a service on its own. Restart requires a separate confirmation and a fresh check of the installation, formula and service state.
 
 ## Operation safety
 
@@ -97,6 +98,7 @@ brew search --formula <query>
 brew search --cask <query>
 brew info --json=v2 <formula>
 brew info --cask --json=v2 <cask>
+brew info --installed --json=v2
 brew outdated --json=v2
 brew tap
 brew services list --json
@@ -145,11 +147,14 @@ Package homepages reported by Homebrew use a separate check for a well-formed HT
 | Settings | `~/Library/Preferences/com.brewwery.app.plist` |
 | Operation history (last 100, output trimmed) | `~/Library/Application Support/Brewwery/history.json` |
 | Favorites | `~/Library/Application Support/Brewwery/favorites.json` |
+| Environment snapshots | `~/Library/Application Support/Brewwery/environment-snapshots.json` |
 | Ignore and snooze rules | `~/Library/Application Support/Brewwery/ignored-updates.json` |
 | Package versions already announced | `~/Library/Application Support/Brewwery/notified-updates.json` |
 | Logs | Unified logging, subsystem `com.brewwery.app` |
 
 Favorites and History encode and save JSON on a serial background queue. Normal quit waits for pending writes; failures show Retry, and unreadable JSON is backed up before replacement. Unsaved changes can still be lost on force-quit or power loss.
+
+Environment snapshots include the Homebrew installation identity, installed versions and service status. If the archive cannot be read, Brewwery blocks new captures instead of overwriting it. Comparing saved snapshots does not run Homebrew.
 
 **Export JSON** includes all retained History entries, including output hidden by the current filters. Review the file for private details before sharing it. Brewwery rejects exports into its own state directory.
 

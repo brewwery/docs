@@ -1,6 +1,6 @@
 # Features
 
-Brewwery covers everything you do with Homebrew day to day, organized into fifteen pages in the sidebar.
+Brewwery organizes Homebrew tools into sixteen pages in the sidebar.
 
 import { ThemeImage } from "../components/ThemeImage";
 
@@ -85,6 +85,8 @@ Manage the extra repositories Homebrew installs from:
 - Upgrade one package or confirm the names under **Upgrade selected**. To use **Upgrade all**, return to **All**, leave any remaining-packages review, clear the search and deselect any checked packages.
 - **Upgrade all** lists eligible names instead of running a bare `brew upgrade`. Pinned, ignored and snoozed packages are not targets. Homebrew may still update dependencies and installed dependents. A failure or cancellation stops the rest of the batch.
 
+**Upgrade Preview:** Open the confirmation for one package, a selection or all eligible updates. Review the versions, commands, possible dependency updates and related running services. Opening the preview does not upgrade anything. It estimates what might change; Homebrew decides what to install. If the first command changes a later group, Brewwery stops before running the changed group. Review the remaining updates again.
+
 **Hide an update:** In the package's actions menu, **Ignore this version** skips only the offered version. **Snooze for 7 days** also hides newer versions during that time. Both persist after a restart. Choose **Updates → Ignored → Restore** to bring a package back early. These preferences do not pin packages in Homebrew.
 
 **Notifications:** Under **Settings → Homebrew updates**, choose checks every 30 minutes (default), 1 hour, 6 hours or 24 hours while Brewwery is running. Turn on **Notify me about new package updates** and allow macOS notifications to receive alerts. Already announced versions stay quiet across restarts. Clicking an alert opens Updates with no packages selected.
@@ -113,6 +115,10 @@ Control background services installed with Homebrew, such as databases and cache
 - Totals for running, stopped, and failed services
 - Start, stop, or restart after confirmation, with live output
 
+**Service Health:** If redis was running before an upgrade and is stopped or reporting an error afterwards, the progress panel and [History](#history) show the change. This comparison can be available even if the upgrade failed partway through. It does not prove the upgrade caused the change.
+
+To restart redis, choose **Restart** in the progress panel and confirm separately. Brewwery checks the Homebrew installation, formula and service again. A recovered service does not need a restart. History shows what happened, not a live restart button.
+
 <ThemeImage
   light="/screenshots/Services-Light.png"
   dark="/screenshots/Services.png"
@@ -123,9 +129,23 @@ Control background services installed with Homebrew, such as databases and cache
 
 Choose **Scan disk usage** to measure the Cellar, Caskroom and Homebrew cache in the background. The scan runs only on request. You can cancel it. It never removes files or authorizes cleanup.
 
-The five largest packages show what takes up space, not what you can safely remove. **Estimated savings** comes from Homebrew's dry run. **Unknown** means Homebrew did not provide an estimate.
+Select packages to see their combined size. For example, if two formulae both use `openssl@3`, its size contributes to the total only once. **Packages** and **Dependencies** break down the total. Incomplete dependency data is marked as unknown, not counted as zero. Apps installed outside the Caskroom are excluded.
+
+**Estimated savings** comes from Homebrew's dry run, not from your selection. A large package may still be needed. **Unknown** means Homebrew did not provide an estimate.
 
 To remove old files, choose **Preview cleanup** and review what `brew cleanup -n` reports. Each run needs confirmation. Brewwery rechecks the plan before deletion. If it changed, review a new preview and confirm again. Brewwery cannot restore files already removed.
+
+### Snapshots
+
+Use **System → Snapshots** to compare the same Homebrew installation at two points in time.
+
+1. Choose **Take snapshot** before an upgrade. This records installed formula and cask versions and service statuses on your Mac.
+2. Finish the upgrade, then take another snapshot. Brewwery compares the two most recent snapshots for that installation by default.
+3. Choose an earlier **Before** snapshot or change **After**. **Changes** shows differences, including additions and removals. **All** includes unchanged items. Choose **No comparison** to inspect a single snapshot.
+
+For example, you can see that redis changed version and went from running to stopped. **Unknown** means a value could not be verified. **Not listed** means the item was absent from that snapshot.
+
+Comparing saved snapshots works after relaunch without running Homebrew. A snapshot is a record, not a backup or rollback point. Deleting one removes only the record.
 
 ### Doctor
 
@@ -184,7 +204,7 @@ Installs, uninstalls, upgrades, service actions, and cleanup run as operations:
 - Only one operation that changes Homebrew runs at a time within Brewwery, including metadata updates, tap changes, and pinning; this does not lock operations started in Terminal or another app
 - **Cancel** signals the Homebrew process group. Brewwery waits for it to stop before allowing another change. Completed work is not rolled back.
 - Each kind of operation has a safety timeout: 45 minutes for install and upgrade, 90 minutes for a Brewfile install, 15 minutes for uninstall, 30 minutes for cleanup, and 5 minutes for services
-- The panel closes by itself when an operation succeeds; failures stay open with bounded output and a **Report this failure** button
+- Review package results and any service changes in the progress panel. Failures stay open with bounded output and a **Report this failure** button
 - Lists refresh after a failure or cancellation because Homebrew may have completed part of the operation
 
 ## Reporting a problem

@@ -1,6 +1,6 @@
 # Architecture
 
-Brewwery 1.5.0 is a native macOS application written in Swift 6 with SwiftUI, AppKit, and Foundation. There is no Electron, Node.js, Rust, web view, or JavaScript bridge. The native 1.x app replaces the 0.9.x Electron app.
+Brewwery 1.6.0 is a native macOS application written in Swift 6 with SwiftUI, AppKit, and Foundation. There is no Electron, Node.js, Rust, web view, or JavaScript bridge. The native 1.x app replaces the 0.9.x Electron app.
 
 ## Overview
 
@@ -30,7 +30,7 @@ Sources/
 │   ├── Homebrew/          # detection, typed commands, validation, runner, coordinator
 │   ├── Models/            # Formula, Cask, OutdatedPackage, BrewService, …
 │   ├── Parsers/           # Homebrew JSON and text output, fixture-tested
-│   ├── Persistence/       # settings, history, favorites
+│   ├── Persistence/       # settings, history, favorites, snapshots, update rules
 │   └── Errors/  Logging/  Utilities/
 └── Brewwery/              # the app
     ├── App/               # entry point, delegate, environment, menus, operations
@@ -67,6 +67,8 @@ Finds `brew` in this order: a saved custom path, `/opt/homebrew/bin/brew`, `/usr
 
 `DiskUsageScanner` runs off the main thread only on request. It validates the Cellar, Caskroom and cache paths, skips symlinks and mounted subtrees, and measures storage separately from Homebrew's cleanup estimate. The scan does not authorize deletion.
 
+`InstalledDependencyGraph` links installed packages to their dependencies. The disk calculation counts each selected package or dependency once and marks incomplete totals as unknown. This figure is independent of `brew cleanup -n`.
+
 `StatusMenu` reads existing models for updates, progress, service status and grouped History. Opening the menu does not trigger a second inventory load or run a Homebrew command.
 
 ### HomebrewRunner and ChildProcess
@@ -77,7 +79,9 @@ Buffered commands are cancellable and enforce a 16 MB limit per pipe, returning 
 
 ### OperationCoordinator
 
-Owns installs, uninstalls, upgrades, service actions, cleanup, metadata updates, tap changes, and pinning. It reserves a mutation slot before Homebrew detection starts, enforces operation timeouts, collects bounded output, and records results in History. Lists refresh after failures and cancellations as well as success. The guard is process-local: it does not serialize commands started from Terminal or another app.
+Owns installs, uninstalls, upgrades, service actions, cleanup, metadata updates, tap changes, and pinning. It reserves a mutation slot before Homebrew detection starts, enforces operation timeouts, collects bounded output, and records results in History. Lists refresh after failures and cancellations as well as success.
+
+Snapshot capture takes a shared read lock while reading formulae, casks and services. The mutation journal coordinates compatible Brewwery processes using the same profile. It cannot prevent concurrent changes from Terminal or another profile.
 
 ### Persistence
 
@@ -86,10 +90,13 @@ Owns installs, uninstalls, upgrades, service actions, cleanup, metadata updates,
 | `SettingsStore` | `UserDefaults` (`com.brewwery.app`) |
 | `HistoryStore` | `~/Library/Application Support/Brewwery/history.json`, newest 100 entries |
 | `FavoritesStore` | `~/Library/Application Support/Brewwery/favorites.json` |
+| `EnvironmentSnapshotStore` | `~/Library/Application Support/Brewwery/environment-snapshots.json`, loaded on demand |
 | `IgnoredUpdateStore` | `~/Library/Application Support/Brewwery/ignored-updates.json`, version and snooze rules by installation |
 | `NotifiedUpdateStore` | `~/Library/Application Support/Brewwery/notified-updates.json`, announced package versions by installation |
 
-`JSONPersistence` coordinates snapshots on the main actor. JSON encoding, recovery copies, and atomic file writes execute on one serial utility queue. Each store keeps at most one in-flight write and the latest pending snapshot; a completed older write cannot erase a newer pending change.
+`JSONPersistence` coordinates saves for stores such as Favorites and History. JSON encoding, recovery copies, and atomic writes run on a serial utility queue. These stores keep at most one in-flight write and the latest pending state.
+
+`EnvironmentSnapshotStore` applies a single insertion or deletion to the latest locked archive, including on retry. An unreadable archive blocks new captures. Comparing saved records from the same installation does not invoke Homebrew.
 
 Normal quit waits for pending saves using AppKit's deferred termination reply. On failure, changes stay in memory and the UI offers Retry; quitting then requires a choice to discard them. Unreadable JSON is preserved as an `.unreadable-<UUID>.bak` file before replacement. Force-quit and power loss can still lose unsaved changes.
 
@@ -98,6 +105,8 @@ Initial JSON loading and History export run off the main actor. The app loads sa
 `UpgradeImpact` compares installed versions by package kind and name, excluding selected targets. Ambiguous or missing records can make the comparison incomplete. History stores the observed changes separately from the selected results used by **Review remaining**. Entries written before 1.5.0 do not acquire inferred results.
 
 ### Package updates
+
+`UpgradePreview` uses installed dependencies and running services to estimate possible changes when the confirmation opens. Brewwery rechecks the remaining targets before each command group. `ServiceHealth` compares service states before and after an upgrade, including partial results. History records observations; restarting from the progress panel needs a separate confirmation and a fresh check.
 
 `UpdatesModel` excludes pinned, ignored and snoozed packages from the shared count, bulk selections and notifications. A review uses the original package results to match a fresh list from the same installation, not to replay a stored command. Confirmation rechecks the selection before starting named formula and cask commands.
 
